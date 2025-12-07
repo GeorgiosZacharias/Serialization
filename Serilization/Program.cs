@@ -11,6 +11,15 @@ app.MapGet("/manual-json", () =>
     var jsonString = JsonSerializer.Serialize(SamplePerson);
     return TypedResults.Text(jsonString, "application/json");
 });
+app.MapGet("/custom-serilizer", () =>
+{
+    var options = new JsonSerializerOptions
+    {
+        PropertyNamingPolicy = JsonNamingPolicy.SnakeCaseLower //commonly used in python or values lowercase seperated by _
+    };
+    var customJsonString = JsonSerializer.Serialize(SamplePerson, options);
+    return TypedResults.Text(customJsonString, "application/json");
+});
 
 app.Run();
 public class Person
