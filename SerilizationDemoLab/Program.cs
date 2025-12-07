@@ -1,6 +1,7 @@
 ﻿using System;
 using System.IO;
 using System.Xml.Serialization;
+using System.Text.Json;
 public class Project
 {
     public class Person
@@ -25,5 +26,9 @@ public class Project
             xmlSerializer.Serialize(writer, samplePerson);
         }
         Console.WriteLine("XML serialization complete.");
+
+        string jsonString = JsonSerializer.Serialize(samplePerson);
+        File.WriteAllText("person.json", jsonString);
+        Console.WriteLine("Json serialization complete.");
     }
 }
