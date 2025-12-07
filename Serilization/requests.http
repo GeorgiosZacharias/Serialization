@@ -1,0 +1,19 @@
+### Manual json
+get http://localhost:5157/manual-json
+Accept: application/json
+
+### Automatic json serialization (using Results.json)
+get http://localhost:5157/json
+Accept: application/json
+
+### Automatic json serialization (Just returning an object)
+get http://localhost:5157/auto
+Accept: application/json
+
+###  Manual XML Serilization
+get http://localhost:5157/xml
+Accept: application/json
+
+### custom json serializer
+get http://localhost:5157/custom-serializer
+Accept: application/json
