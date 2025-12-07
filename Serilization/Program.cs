@@ -20,6 +20,11 @@ app.MapGet("/custom-serilizer", () =>
     var customJsonString = JsonSerializer.Serialize(SamplePerson, options);
     return TypedResults.Text(customJsonString, "application/json");
 });
+app.MapGet("/json", () =>
+{
+    //default 
+    return TypedResults.Json(SamplePerson); //manually serilizes and sets application/json header
+});
 
 app.Run();
 public class Person
