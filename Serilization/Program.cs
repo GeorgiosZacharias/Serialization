@@ -26,6 +26,11 @@ app.MapGet("/json", () =>
     return TypedResults.Json(SamplePerson); //manually serilizes and sets application/json header
 });
 
+app.MapGet("/auto", () =>
+{
+    //default 
+    return SamplePerson; //dotnet bydefault serilizes to json   (does the above),most used
+});
 app.Run();
 public class Person
 {
