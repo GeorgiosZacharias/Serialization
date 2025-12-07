@@ -2,7 +2,10 @@ using System.Text.Json;
 using System.Xml.Serialization;
 
 var builder = WebApplication.CreateBuilder(args);
-
+builder.Services.ConfigureHttpJsonOptions(options =>
+{
+    options.SerializerOptions.PropertyNamingPolicy = JsonNamingPolicy.KebabCaseUpper;
+});
 var app = builder.Build();
 
 var SamplePerson = new Person { UserName = "George", UserAge = 26 };
@@ -23,7 +26,7 @@ app.MapGet("/custom-serilizer", () =>
 });
 app.MapGet("/json", () =>
 {
-    //default 
+    //default  (uses global deafult (now uses kebab upercase))
     return TypedResults.Json(SamplePerson); //manually serilizes and sets application/json header
 });
 

@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Serilization")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+078063a9538f0af0f334ec0c95a47cf9b8fd60f2")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+2871ddfc4f47a176e1c145312e77e98e9927098c")]
 [assembly: System.Reflection.AssemblyProductAttribute("Serilization")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Serilization")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

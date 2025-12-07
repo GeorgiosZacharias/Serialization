@@ -15,5 +15,5 @@ get http://localhost:5157/xml
 Accept: application/json
 
 ### custom json serializer
-get http://localhost:5157/custom-serializer
+get http://localhost:5157/custom-serilizer
 Accept: application/json
