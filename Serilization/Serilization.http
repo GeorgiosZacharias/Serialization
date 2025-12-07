@@ -1,0 +1,6 @@
+@Serilization_HostAddress = http://localhost:5157
+
+GET {{Serilization_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
