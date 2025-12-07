@@ -1,4 +1,5 @@
 using System.Text.Json;
+using System.Xml.Serialization;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -31,6 +32,20 @@ app.MapGet("/auto", () =>
     //default 
     return SamplePerson; //dotnet bydefault serilizes to json   (does the above),most used
 });
+
+app.MapGet("/xml", () =>
+{
+    //xml but no prefered
+    var xmlSerializer = new XmlSerializer(typeof(Person));//create serilizers
+    var stringWriter = new StringWriter(); //write the string from the serilizer
+    xmlSerializer.Serialize(stringWriter, SamplePerson);
+    var xmlOutput = stringWriter.ToString();
+
+    return TypedResults.Text(xmlOutput, "application/xml");
+
+});
+
+
 app.Run();
 public class Person
 {
