@@ -6,3 +6,12 @@ Content-Type: application/json
     "UserName": "George",
     "UserAge": 26
 }
+
+### basic Xml Deserialization
+POST http://localhost:5053/xml
+Content-Type: application/xml
+
+<Person>
+    <UserName>Frank</UserName>
+    <UserAge>24</UserAge>
+</Person>

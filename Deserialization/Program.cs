@@ -29,7 +29,7 @@ app.MapPost("/custom-options", async (HttpContext context) =>
     return TypedResults.Ok(person);
 });
 
-add.MapPost("xml", async (HttpContext context) =>
+app.MapPost("/xml", async (HttpContext context) =>
 {
     var reader = new StreamReader(context.Request.Body); //create string reader
     var body = await reader.ReadToEndAsync(); //read it until it ends 
