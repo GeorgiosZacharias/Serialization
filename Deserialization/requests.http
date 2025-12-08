@@ -1,0 +1,7 @@
+POST http://localhost:5053/json
+Content-Type: application/json
+
+{
+    "UserName": "George",
+    "UserAge": 26
+}
