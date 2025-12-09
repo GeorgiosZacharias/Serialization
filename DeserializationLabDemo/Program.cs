@@ -9,6 +9,8 @@ public class Program
     {
         public string UserName { get; set; }
         public int UserAge { get; set; }
+
+        public Person() { }
     }
     public static void Main()
     {
@@ -30,5 +32,17 @@ public class Program
         }
 
         Console.WriteLine($"Binary Deserialization - UserName: {deserializedPerson.UserName}, UserAge: {deserializedPerson.UserAge}");
+
+
+        XmlSerializer serializer = new XmlSerializer(typeof(Person));
+
+        Person person;
+        using (FileStream fs = new FileStream("Person.xml", FileMode.Open))
+        {
+            person = (Person)serializer.Deserialize(fs);
+        }
+
+        Console.WriteLine($"Name: {person.UserName}, Age: {person.UserAge}");
+
     }
 }
