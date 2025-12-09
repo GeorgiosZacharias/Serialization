@@ -10,7 +10,7 @@ public class Program
         public string UserName { get; set; }
         public int UserAge { get; set; }
 
-        public Person() { }
+        public Person() { } //xml/json serializer needs it 
     }
     public static void Main()
     {
@@ -44,5 +44,12 @@ public class Program
 
         Console.WriteLine($"Name: {person.UserName}, Age: {person.UserAge}");
 
+
+        string jsonText = File.ReadAllText("Person.json"); //loads the JSON file as a string
+
+        Person personjSON = JsonSerializer.Deserialize<Person>(jsonText); //converts it into a strongly typed object
+
+        Console.WriteLine($"Name: {personjSON.UserName}, Age: {personjSON.UserAge}");
     }
+
 }
