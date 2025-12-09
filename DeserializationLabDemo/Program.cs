@@ -45,11 +45,22 @@ public class Program
         Console.WriteLine($"Name: {person.UserName}, Age: {person.UserAge}");
 
 
-        string jsonText = File.ReadAllText("Person.json"); //loads the JSON file as a string
+        // --- JSON Deserialization with Data Integrity Check ---
+        try
+        {
+            string jsonText = File.ReadAllText("Person.json"); // loads the JSON file
+            Person personJson = JsonSerializer.Deserialize<Person>(jsonText);
 
-        Person personjSON = JsonSerializer.Deserialize<Person>(jsonText); //converts it into a strongly typed object
+            if (string.IsNullOrEmpty(personJson.UserName))
+                throw new Exception("UserName is required");
 
-        Console.WriteLine($"Name: {personjSON.UserName}, Age: {personjSON.UserAge}");
+            Console.WriteLine("JSON Data Integrity Verified");
+            Console.WriteLine($"JSON Deserialization - Name: {personJson.UserName}, Age: {personJson.UserAge}");
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Error during JSON deserialization: {ex.Message}");
+        }
+
     }
-
 }
