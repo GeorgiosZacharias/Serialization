@@ -18,14 +18,14 @@ public class Program
         public string GenerateHash()
         {
             using SHA256 sha256 = SHA256.Create();
-            byte[] hashBytes = sha256.ComputeHash(
+            byte[] hashBytes = sha256.ComputeHash(  // Convert password string to bytes and compute hash
                 Encoding.UTF8.GetBytes(Password)
             );
-            return Convert.ToBase64String(hashBytes);
+            return Convert.ToBase64String(hashBytes); // Convert hash bytes to Base64 string for storage
         }
-        public static void EncryptData(User user)
+        public static void EncryptData(User user) // Encodes the password using Base64
         {
-            user.Password = Convert.ToBase64String(Encoding.UTF8.GetBytes(user.Password));
+            user.Password = Convert.ToBase64String(Encoding.UTF8.GetBytes(user.Password)); // Convert password text into Base64 format
         }
 
     }
@@ -48,7 +48,7 @@ public class Program
             return null;
         }
 
-        return JsonSerializer.Deserialize<User>(jsonData);
+        return JsonSerializer.Deserialize<User>(jsonData); // <User> tells the JsonSerializer what object type to create from the JSON string.
     }
 
     public static void Main()
