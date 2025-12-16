@@ -1,6 +1,6 @@
 ﻿using System.Reflection.Metadata;
 using System.Text.Json;
-
+using System.Text;
 public class Program
 {
     public class User
@@ -18,6 +18,17 @@ public class Program
         }
 
         return JsonSerializer.Serialize(user);
+    }
+
+    public static string DeeerializationUserData(string jsonData, bool isTrustedSource)
+    {
+        if (!isTrustedSource)
+        {
+            Console.WriteLine("Deserialization blocked: Untrusted Source");
+            return null;
+        }
+
+        return JsonSerializer.Deserialize(jsonData);
     }
 
     public static void Main()
