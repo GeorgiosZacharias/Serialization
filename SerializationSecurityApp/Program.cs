@@ -1,6 +1,10 @@
-﻿using System.Reflection.Metadata;
+﻿
 using System.Text.Json;
 using System.Text;
+using System.Security.Cryptography;
+
+
+
 public class Program
 {
     public class User
@@ -8,6 +12,20 @@ public class Program
         public string userName { get; set; }
         public string Email { get; set; }
         public string Password { get; set; }
+
+        public string GenerateHash()
+        {
+            using (SHA256 sha256 = SHA256.Create())
+            {
+                byte[] hashBytes = sha256.ComputeHash(Encoding.UTF8.GetBytes(ToString()));
+                return Convert.ToBase64String(hashBytes);
+            }
+        }
+        public static void EncryptData(User user)
+        {
+            Password = Convert.ToBase64String(Encoding.UTF8.GetBytes(Password));
+        }
+
     }
     public static string SerializeUserData(User user)
     {
