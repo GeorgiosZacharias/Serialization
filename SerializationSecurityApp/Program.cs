@@ -1,4 +1,5 @@
-﻿using System.Text.Json;
+﻿using System.Reflection.Metadata;
+using System.Text.Json;
 
 public class Program
 {
@@ -10,6 +11,12 @@ public class Program
     }
     public static string SerializeUserData(User user)
     {
+        if (string.IsNullOrWhiteSpace(user.userName) || string.IsNullOrWhiteSpace(user.Email) || string.IsNullOrWhiteSpace(user.Password))
+        {
+            Console.WriteLine("Invalid Data.Serialization failed");
+            return string.Empty;
+        }
+
         return JsonSerializer.Serialize(user);
     }
 
