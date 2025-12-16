@@ -5,6 +5,8 @@ using System.Security.Cryptography;
 
 
 
+
+
 public class Program
 {
     public class User
@@ -15,15 +17,15 @@ public class Program
 
         public string GenerateHash()
         {
-            using (SHA256 sha256 = SHA256.Create())
-            {
-                byte[] hashBytes = sha256.ComputeHash(Encoding.UTF8.GetBytes(ToString()));
-                return Convert.ToBase64String(hashBytes);
-            }
+            using SHA256 sha256 = SHA256.Create();
+            byte[] hashBytes = sha256.ComputeHash(
+                Encoding.UTF8.GetBytes(Password)
+            );
+            return Convert.ToBase64String(hashBytes);
         }
         public static void EncryptData(User user)
         {
-            Password = Convert.ToBase64String(Encoding.UTF8.GetBytes(Password));
+            user.Password = Convert.ToBase64String(Encoding.UTF8.GetBytes(user.Password));
         }
 
     }
@@ -38,7 +40,7 @@ public class Program
         return JsonSerializer.Serialize(user);
     }
 
-    public static string DeeerializationUserData(string jsonData, bool isTrustedSource)
+    public static User DeserializeUserData(string jsonData, bool isTrustedSource)
     {
         if (!isTrustedSource)
         {
@@ -46,7 +48,7 @@ public class Program
             return null;
         }
 
-        return JsonSerializer.Deserialize(jsonData);
+        return JsonSerializer.Deserialize<User>(jsonData);
     }
 
     public static void Main()
@@ -55,9 +57,11 @@ public class Program
         {
             userName = "takistsan2",
             Email = "takistsan@hotmail.gr",
-            Password = "patatakis@2341"
+            Password = "patata2kis@2341"
         };
-        string SerializedData = SerializeUserData(user);
+        user.Password = user.GenerateHash(); //first we hash the password
+        string SerializedData = SerializeUserData(user); //then we serialize 
+        User deserializeData = DeserializeUserData(SerializedData, true);
         Console.WriteLine("Serialized Data:\n" + SerializedData);
     }
 }
